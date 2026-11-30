@@ -1,0 +1,97 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #272100;
+  background: #679801;
+  --sky: #84cfef;
+  --grass: #679801;
+  --paper: #ffcb00;
+  --spine: #cc6602;
+}
+
+body {
+  margin: 0;
+}
+
+.landscape {
+  --horizon: clamp(25rem, 62.9vw, 50.3125rem);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding-block: clamp(2rem, 7.34vw, 5.875rem) clamp(2rem, 9.77vw, 7.8125rem);
+  background: var(--sky);
+}
+
+.landscape__field {
+  position: absolute;
+  z-index: -1;
+  inset: var(--horizon) 0 0;
+  background: var(--grass) url('./assets/field.webp') center top / max(100%, 48rem) auto no-repeat;
+}
+
+.page {
+  --spine-width: clamp(0.5rem, 1.95vw, 1.5625rem);
+  position: relative;
+  box-sizing: border-box;
+  width: min(81.8vw, 65.4375rem);
+  min-height: clamp(57rem, 116.33vw, 93.0625rem);
+  margin-inline: auto;
+  inset-inline-start: clamp(0px, 2.27vw, 1.8125rem);
+  padding: clamp(2rem, 6vw, 4.75rem);
+  padding-inline-start: calc(clamp(2rem, 6vw, 4.75rem) + var(--spine-width));
+  background: var(--paper);
+  box-shadow:
+    inset var(--spine-width) 0 var(--spine),
+    clamp(-3rem, -3.75vw, -1rem) 0 rgb(0 0 0 / 18%);
+}
+
+.page__art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  display: block;
+  width: clamp(5rem, 20.86vw, 16.6875rem);
+  height: auto;
+}
+
+.cloud--upper-left { top: 7.8%; left: -10.9%; }
+.cloud--upper-right { top: 33.3%; right: -6.6%; }
+.cloud--lower-left { top: 58%; left: -10.1%; }
+.cloud--lower-right { top: 71.4%; right: -4.5%; }
+
+.page__content {
+  position: relative;
+  max-width: 65ch;
+  margin-inline: auto;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0 0 0.75em;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+@media (max-width: 48rem) {
+  .page {
+    inset-inline-start: 0;
+    width: calc(100% - 2rem);
+    min-height: 57rem;
+  }
+
+  .cloud--upper-left,
+  .cloud--lower-left {
+    left: -3rem;
+  }
+
+  .cloud--upper-right,
+  .cloud--lower-right {
+    right: -3rem;
+  }
+}
