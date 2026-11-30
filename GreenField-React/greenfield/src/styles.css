@@ -2,6 +2,7 @@
   font-family: Arial, Helvetica, sans-serif;
   color: #272100;
   background: #679801;
+
   --sky: #84cfef;
   --grass: #679801;
   --paper: #ffcb00;
@@ -15,12 +16,14 @@ body {
 
 .landscape {
   --horizon: clamp(25rem, 62.9vw, 50.3125rem);
+
   position: relative;
   isolation: isolate;
   overflow: clip;
   box-sizing: border-box;
   min-height: 100svh;
-  padding-block: clamp(2rem, 7.34vw, 5.875rem) clamp(2rem, 9.77vw, 7.8125rem);
+  padding-block: clamp(2rem, 7.34vw, 5.875rem)
+    clamp(2rem, 9.77vw, 7.8125rem);
   background: var(--sky);
 }
 
@@ -28,16 +31,17 @@ body {
   position: absolute;
   z-index: -1;
   inset: var(--horizon) 0 0;
-  background: var(--grass) url('./assets/field.webp') center top / max(100%, 48rem) auto no-repeat;
+  background: var(--grass) url('./assets/field.webp')
+    center top / max(100%, 48rem) auto no-repeat;
 }
 
 .page {
   --spine-width: clamp(0.5rem, 1.95vw, 1.5625rem);
-  --page-gutter: clamp(2rem, 6vw, 4.75rem);
+  --page-gutter: clamp(1.25rem, 5vw, 4.75rem);
+
   position: relative;
   box-sizing: border-box;
   width: min(81.8vw, 65.4375rem);
-  min-height: clamp(57rem, 116.33vw, 93.0625rem);
   margin-inline: auto;
   inset-inline-start: clamp(0px, 2.27vw, 1.8125rem);
   padding-inline-start: var(--spine-width);
@@ -47,26 +51,7 @@ body {
     clamp(-3rem, -3.75vw, -1rem) 0 rgb(0 0 0 / 18%);
 }
 
-.page__art {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.cloud {
-  position: absolute;
-  display: block;
-  width: clamp(5rem, 20.86vw, 16.6875rem);
-  height: auto;
-}
-
-.cloud--upper-left { top: 7.8%; left: -10.9%; }
-.cloud--upper-right { top: 33.3%; right: -6.6%; }
-.cloud--lower-left { top: 58%; left: -10.1%; }
-.cloud--lower-right { top: 71.4%; right: -4.5%; }
-
 .page__header {
-  position: relative;
   padding: clamp(0.75rem, 2vw, 1.5rem) var(--page-gutter);
   background: var(--header);
 }
@@ -75,31 +60,90 @@ body {
   margin: 0;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .page__content {
-  position: relative;
-  max-width: 65ch;
-  margin-inline: auto;
   padding: var(--page-gutter);
   line-height: 1.55;
   overflow-wrap: anywhere;
+}
+
+.page-section {
+  --section-inset: clamp(1rem, 3.5vw, 2.75rem);
+
+  position: relative;
+  padding: var(--section-inset);
+}
+
+.page-section + .page-section {
+  margin-block-start: clamp(1rem, 3vw, 2.5rem);
+}
+
+.page-section h2 {
+  margin: 0 0 0.65em;
+  font-size: clamp(1.4rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.page-section :is(p, ol, ul) {
+  max-inline-size: 62ch;
+  margin-block: 0;
+}
+
+.page-section :is(ol, ul) {
+  padding-inline-start: 1.35em;
+}
+
+.page-section li + li {
+  margin-block-start: 0.35em;
+}
+
+.page-section--white {
+  background: #fff;
+  color: #19170f;
+}
+
+.page-section--white code {
+  padding: 0.1em 0.25em;
+  background: #f0eee8;
+}
+
+.page-section--yellow {
+  padding-block: clamp(0.5rem, 2vw, 1.5rem);
+  color: #392b00;
+}
+
+.page-section--yellow h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+
+.section-cloud {
+  position: absolute;
+  inset-block-start: 0;
+  display: block;
+  inline-size: clamp(5rem, 13vw, 11rem);
+  block-size: auto;
+  pointer-events: none;
+}
+
+/* Allow each cloud into half the section padding. */
+.section-cloud--left {
+  inset-inline-end: calc(100% - var(--section-inset) / 2);
+}
+
+.section-cloud--right {
+  inset-inline-start: calc(100% - var(--section-inset) / 2);
 }
 
 @media (max-width: 48rem) {
   .page {
     inset-inline-start: 0;
     width: calc(100% - 2rem);
-    min-height: 57rem;
   }
 
-  .cloud--upper-left,
-  .cloud--lower-left {
-    left: -3rem;
-  }
-
-  .cloud--upper-right,
-  .cloud--lower-right {
-    right: -3rem;
+  .section-cloud {
+    display: none;
   }
 }
