@@ -6,7 +6,7 @@ export default function App() {
   return (
     <div className="landscape">
       <div className="landscape__field" aria-hidden="true" />
-      <main className="page">
+      <div className="page">
         <div className="page__art" aria-hidden="true">
           {cloudPlacements.map((placement) => (
             <img
@@ -19,10 +19,11 @@ export default function App() {
             />
           ))}
         </div>
-        <div className="page__content">
+        <header className="page__header">
           <h1>GreenField</h1>
-        </div>
-      </main>
+        </header>
+        <main className="page__content" />
+      </div>
     </div>
   );
 }

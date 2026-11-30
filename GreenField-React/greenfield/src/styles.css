@@ -5,6 +5,7 @@
   --sky: #84cfef;
   --grass: #679801;
   --paper: #ffcb00;
+  --header: #ffdb47;
   --spine: #cc6602;
 }
 
@@ -32,14 +33,14 @@ body {
 
 .page {
   --spine-width: clamp(0.5rem, 1.95vw, 1.5625rem);
+  --page-gutter: clamp(2rem, 6vw, 4.75rem);
   position: relative;
   box-sizing: border-box;
   width: min(81.8vw, 65.4375rem);
   min-height: clamp(57rem, 116.33vw, 93.0625rem);
   margin-inline: auto;
   inset-inline-start: clamp(0px, 2.27vw, 1.8125rem);
-  padding: clamp(2rem, 6vw, 4.75rem);
-  padding-inline-start: calc(clamp(2rem, 6vw, 4.75rem) + var(--spine-width));
+  padding-inline-start: var(--spine-width);
   background: var(--paper);
   box-shadow:
     inset var(--spine-width) 0 var(--spine),
@@ -64,18 +65,25 @@ body {
 .cloud--lower-left { top: 58%; left: -10.1%; }
 .cloud--lower-right { top: 71.4%; right: -4.5%; }
 
+.page__header {
+  position: relative;
+  padding: clamp(0.75rem, 2vw, 1.5rem) var(--page-gutter);
+  background: var(--header);
+}
+
+.page__header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.15;
+}
+
 .page__content {
   position: relative;
   max-width: 65ch;
   margin-inline: auto;
+  padding: var(--page-gutter);
   line-height: 1.55;
   overflow-wrap: anywhere;
-}
-
-h1 {
-  margin: 0 0 0.75em;
-  font-size: clamp(1.75rem, 4vw, 3rem);
-  line-height: 1.1;
 }
 
 @media (max-width: 48rem) {
