@@ -30,6 +30,9 @@ export default function App() {
                 Skriv <code>hej</code> som adgangskode, og tryk Enter.
                 Terminalen viser ingen tegn, mens du skriver adgangskoden.
               </li>
+
+
+              
             </ol>
 
             <pre>
@@ -73,6 +76,35 @@ ssh admin@holbæk-datacenter.dk -p 2223`}</code>
               </li>
             </ul>
           </section>
+
+
+
+
+ <section className="page-section page-section--white">
+            <h2>Prøv nogle k8s kubernete</h2>
+            <h3>K8s = Kubernetes</h3>
+            <p>
+              Kopiér blokken til terminalen for at se pods, noder, services.
+            </p>
+            <pre><code>{String.raw`printf '\nK8s = Kubernetes\n'
+
+kubectl get pods
+kubectl get nodes
+kubectl config current-context
+kubectl get nodes -o wide --show-labels
+kubectl get pods -A -o wide --sort-by=.spec.nodeName
+kubectl get deploy,sts,ds -A -o wide
+kubectl get svc,ingress -A -o wide
+
+kubectl get events -A --field-selector=type=Warning \
+  --sort-by=.metadata.creationTimestamp | tail -n 25
+
+kubectl top nodes && kubectl top pods -A --sort-by=memory`}</code></pre>
+          </section>
+
+
+
+
 
           <a
             className="paypal-link"
