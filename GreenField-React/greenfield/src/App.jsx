@@ -36,10 +36,10 @@ export default function App() {
             </ol>
 
             <pre>
-              <code>{`ssh admin@holbæk-datacenter.dk -p 2220
-ssh admin@holbæk-datacenter.dk -p 2221
-ssh admin@holbæk-datacenter.dk -p 2222
-ssh admin@holbæk-datacenter.dk -p 2223`}</code>
+              <code>{`ssh admin@xn--holbk-datacenter-xob.dk -p 2220
+ssh admin@xn--holbk-datacenter-xob.dk -p 2221
+ssh admin@xn--holbk-datacenter-xob.dk -p 2222
+ssh admin@xn--holbk-datacenter-xob.dk -p 2223`}</code>
             </pre>
           </section>
 
