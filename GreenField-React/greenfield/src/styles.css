@@ -119,6 +119,23 @@ body {
   font-size: clamp(1.25rem, 2.4vw, 1.75rem);
 }
 
+.page-flags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(8px, 1.6vw, 24px);
+  margin-top: 24px;
+}
+
+.page-flags img {
+  display: block;
+  width: auto;
+  height: clamp(28px, 5vw, 72px);
+}
+
+
+
+
 .section-cloud {
   position: absolute;
   inset-block-start: 0;

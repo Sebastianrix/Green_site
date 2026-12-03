@@ -1,4 +1,8 @@
 import cloud from './assets/cloud.webp';
+import flagEu from './assets/flag-eu.svg';
+import flagDk from './assets/flag-dk.svg';
+import flagGl from './assets/flag-gl.svg';
+import flagFo from './assets/flag-fo.svg';
 
 export default function App() {
   return (
@@ -107,6 +111,12 @@ kubectl top nodes && kubectl top pods -A --sort-by=memory`}</code></pre>
 
 
           <a
+
+
+
+
+
+
             className="paypal-link"
             href="https://www.paypal.com/donate/?hosted_button_id=TF9HEK4E9WQZQ"
             target="_blank"
@@ -114,6 +124,12 @@ kubectl top nodes && kubectl top pods -A --sort-by=memory`}</code></pre>
           >
             Støt Holbæk Datacenter
           </a>
+          <div className="page-flags">
+  <img src={flagEu} alt="EU" />
+  <img src={flagDk} alt="Danmark" />
+  <img src={flagGl} alt="Grønland" />
+  <img src={flagFo} alt="Færøerne" />
+</div>
         </main>
       </div>
     </div>
