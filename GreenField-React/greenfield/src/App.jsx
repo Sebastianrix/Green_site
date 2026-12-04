@@ -11,7 +11,7 @@ export default function App() {
 
       <div className="page">
         <header className="page__header">
-          <h1>holbæk-datacenter.dk</h1>
+          <h1>Holbæk Datacenter</h1>
         </header>
 
         <main className="page__content">
@@ -21,12 +21,12 @@ export default function App() {
               src={cloud}
               alt=""
             />
-            <h2>Holbæk Datacenter er åbent</h2>
-            <p>Det er gratis at logge ind og prøve Linux.</p>
+            <h2>Lær Linux og SSH gratis</h2>
+            <p>Følg guiden herunder, log ind via SSH, og prøv dine første kommandoer i Linux-terminalen.</p>
           </section>
 
           <section className="page-section page-section--white">
-            <h2>Sådan logger du ind</h2>
+            <h2>Sådan logger du ind med SSH</h2>
             <ol>
               <li>Åbn PowerShell, Kommandoprompt eller Terminal.</li>
               <li>Vælg én af kommandoerne herunder, og tryk Enter.</li>
